@@ -259,7 +259,7 @@ else if(k=='scrim'&&EDIT){trySeed()}
 else{if(act){renderAll();setStatus(EDIT?okTxt():'Chưa có dữ liệu, chờ BTC cập nhật','ok')}if(EDIT){t.dirty=true;flush(k)}}}
 if(k=='war')trySeed()}
 function applyTab(){document.querySelectorAll('.tabs [data-tab]').forEach(b=>{const on=b.dataset.tab==(VIEW=='board'?K:VIEW);b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});const g=$('#tg');if(g)g.textContent=VIEW=='gacha'?'Gacha':VIEW=='seo'?'Sẹo':TB[K].h}
-function switchTab(k){if(k==K||!TB[k])return;closePop();if(OV)closeOv();const t=ST[K];t.S=S;if(t.dirty){clearTimeout(t.tm);flush(K)}K=k;try{localStorage.setItem('tvtab',k)}catch(e){}const n=ST[K];S=n.S;L=n.L||null;applyTab();renderAll();
+function switchTab(k){if(k==K||!TB[k])return;closePop();if(OV)closeOv();const t=ST[K];t.S=S;t.imp={y:$('#impY').value,n:$('#impN').value,o:$('#impOut').innerHTML};if(t.dirty){clearTimeout(t.tm);flush(K)}K=k;try{localStorage.setItem('tvtab',k)}catch(e){}const n=ST[K];S=n.S;L=n.L||null;{const im=n.imp||{y:'',n:'',o:''};$('#impY').value=im.y;$('#impN').value=im.n;$('#impOut').innerHTML=im.o}applyTab();renderAll();
 if(HASDB){setStatus(!n.loaded?'Đang tải…':(n.empty&&!EDIT)?'Chưa có dữ liệu, chờ BTC cập nhật':okTxt(),'ok')}window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tab]');if(b)goTab(b.dataset.tab)});
 let PW='';try{PW=localStorage.getItem('tvpw')||''}catch(e){}
