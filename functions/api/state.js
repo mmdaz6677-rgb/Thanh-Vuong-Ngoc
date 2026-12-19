@@ -22,7 +22,7 @@ export async function onRequestPut({request,env}){
     if(!TABS.includes(tab))return J({error:'tab'},400);
     const raw=await request.text();
     if(raw.length>800000)return J({error:'too big'},413);
-    let b;try{b=JSON.parse(raw);const s=JSON.parse(b.json);if(!s||!Array.isArray(s.mem))throw 0}catch(e){return J({error:'bad data'},400)}
+    let b;try{b=JSON.parse(raw);const s=JSON.parse(b.json);if(!s||(tab==='gacha'?!Array.isArray(s.res):tab==='seo'?!Array.isArray(s.weeks):!Array.isArray(s.mem)))throw 0}catch(e){return J({error:'bad data'},400)}
     const D=await db(env);
     const old=await D.prepare('SELECT ts FROM board WHERE tab=?').bind(tab).first();
     const ts=Math.max(Date.now(),(old?old.ts:0)+1);

@@ -11,4 +11,4 @@ export function okPw(env,pw){
   let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);
   return d===0;
 }
-export const TABS=['war','scrim'];
+export const TABS=['war','scrim','gacha','seo'];
