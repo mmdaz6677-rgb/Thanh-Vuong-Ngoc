@@ -35,3 +35,9 @@ Sau đó làm bước 5, 6, 7 ở trên trong giao diện Cloudflare (gắn D1 t
 - Lần đầu quản trị đăng nhập, trang tự tạo dữ liệu mặc định (8 phái và đội hình mẫu). Tab Scrim được sao chép từ tab Bang chiến lúc đó.
 - Gói miễn phí của Cloudflare thường đủ cho cả bang. Giới hạn có thể thay đổi, xem trang giá của Cloudflare.
 - Muốn dùng tên miền riêng: **Custom domains** trong dự án.
+
+## Nối với bot điểm danh Discord
+- File mới `functions/api/discord.js` nhận kết quả điểm danh do bot gửi lên (lưu trong D1, bảng tự tạo).
+- Thêm biến **BOT_SYNC_KEY** (Secret) trong Settings → Variables and Secrets, giá trị giống hệt `WEB_SYNC_KEY` của bot, rồi deploy lại.
+- Ở mục 2 "Thành viên theo phái" có nút **Lấy điểm danh từ Discord** (chỉ hiện khi đăng nhập quản trị). Bấm ở tab Bang chiến hoặc Scrim để lấy điểm danh của tab đó.
+- File `functions/api/publish.js`: hàng chờ "Gửi vào Discord". Trong **Toàn cảnh** (đăng nhập quản trị) có nút **Gửi vào Discord**: web chụp ảnh bảng, bot đăng vào kênh điểm danh và tag từng người đã xếp. Dùng chung biến `BOT_SYNC_KEY`.
