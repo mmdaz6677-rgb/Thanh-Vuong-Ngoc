@@ -122,7 +122,7 @@ textarea{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--ln
 
 
 /* nút nhỏ đặc biệt: giữ kích thước gốc, không áp kiểu viên thuốc chung */
-.sw{gap:6px;padding:6px 8px}
+.sw{display:none!important} /* ẩn hàng chấm màu; vẫn đổi màu phái bằng ô chọn màu (.pc) */
 .sw button{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);transform:none}
 .sw button:hover{transform:scale(1.12);border-color:#fff}
 .pc{min-height:0}
