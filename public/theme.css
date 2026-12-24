@@ -120,6 +120,16 @@ select option,select optgroup{color:#14301F;background:#fff}
 textarea{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--ln);border-radius:14px}
 .x{color:var(--mut);background:transparent;border:0;min-height:0}
 
+
+/* nút nhỏ đặc biệt: giữ kích thước gốc, không áp kiểu viên thuốc chung */
+.sw{gap:6px;padding:6px 8px}
+.sw button{width:22px;height:22px;min-height:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);transform:none}
+.sw button:hover{transform:scale(1.12);border-color:#fff}
+.pc{min-height:0}
+.gsb button,.sbt button,.stb .sa button,.gh2 button,.sx{min-height:0;padding:2px 8px;border-radius:6px}
+.rh input.pn{color:inherit}
+.rt .x{color:inherit}
+
 /* Gacha */
 .gbox{border-radius:20px}.gbh{color:var(--cream)}.gbh span:last-child{color:var(--mut)}.gbox p{color:var(--mut)}
 .gcn{color:#14301F}
