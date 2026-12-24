@@ -50,3 +50,10 @@ try{Object.defineProperty(window,'html2canvas',{configurable:true,get(){return r
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Toàn cảnh: tách dòng phụ thành các thẻ nhỏ để số không bị rớt dòng */
+(function(){function chips(){const sm=document.querySelector('#ovc .otitle small');if(!sm||sm.dataset.tv)return;const parts=sm.textContent.split(' · ').map(s=>s.trim()).filter(Boolean);sm.textContent='';sm.dataset.tv='1';
+parts.forEach(p=>{const m=p.match(/^(Có đi|Không đi|Chưa)\s+(\d+)$/);if(m){const s=document.createElement('span');s.className='ochip '+(m[1]=='Có đi'?'y':m[1]=='Không đi'?'n':'u');s.append(m[1]);const b=document.createElement('b');b.textContent=m[2];s.append(b);sm.append(s)}else{const s=document.createElement('span');s.className='osub';s.textContent=p;sm.append(s)}});
+if(typeof fitOv=='function')fitOv()}
+function hook(){const o=window.renderOv;if(typeof o!='function'||o.tv)return;const w=function(){const r=o.apply(this,arguments);try{chips()}catch(e){}return r};w.tv=1;window.renderOv=w}
+hook();document.addEventListener('DOMContentLoaded',hook)})();
