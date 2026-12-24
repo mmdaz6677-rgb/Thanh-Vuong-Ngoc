@@ -1,3 +1,7 @@
+
+/* Ảnh Discord: gắn lớp .tvsnap vào khung được chụp và đổi màu nền ảnh sang tối */
+(function(){let real=window.html2canvas;const wrap=function(el,o){try{if(o&&o.backgroundColor==='#eef5f0'){el.classList.add('tvsnap');o=Object.assign({},o,{backgroundColor:'#03181C'})}}catch(e){}return real(el,o)};
+try{Object.defineProperty(window,'html2canvas',{configurable:true,get(){return real?wrap:undefined},set(v){real=v}})}catch(e){}})();
 // Phần trang trí của giao diện mới: sương, lá rơi, lối về trang chủ. Không đụng logic xếp team.
 (function () {
   function petal() {

@@ -150,11 +150,43 @@ summary{color:var(--cream)}
 .se{color:var(--mut)}
 .stb tr.sk td{background:rgba(255,143,168,.14)}.stb tr.sw td{background:rgba(255,200,90,.12)}
 
-/* Toàn cảnh: giữ nền sáng vì ảnh này được gửi vào Discord */
-#ov{background:linear-gradient(180deg,#F1FAF3,#E2F3E7);color:#25362e}
-#ov button{background:#fff;color:#14301F;border-color:rgba(21,128,61,.35)}
-#ov #ovdc{background:linear-gradient(180deg,#F7C870,#E8A53A);color:#2A1700;border-color:#E8A53A}
-#ov .ovh,#ovmsg{color:#4B6355}
+/* Toàn cảnh + ảnh gửi Discord: tông Đêm ngọc bích (.tvsnap là khung được chụp) */
+#ov{background:linear-gradient(180deg,rgba(2,16,19,.86),rgba(2,16,19,.94)),url(assets/nen-cung-ngoc.webp) center/cover;color:var(--ink)}
+#ov .ovbar{top:0;padding:8px 14px;background:rgba(4,26,30,.82);border-bottom:1px solid var(--ln);backdrop-filter:blur(8px)}
+#ovw{top:62px}
+#ov button{background:rgba(10,48,52,.92);color:#EEFBF5;border:1px solid rgba(190,255,230,.30);opacity:1}
+#ov button:hover{background:rgba(18,70,72,.96);border-color:var(--jade)}
+#ov #ovdc{background:linear-gradient(180deg,#F7C870,#E8A53A);color:#2A1700;border-color:#FBE3B4}
+#ov .ovh,#ovmsg{color:var(--mut)}
+#ovc,.tvsnap{background:linear-gradient(180deg,rgba(3,24,28,.80),rgba(3,22,26,.92)),url(assets/nen-cung-ngoc.webp) center top/cover!important;color:#EEFBF5}
+#ovc{padding:14px;box-sizing:border-box;border:1px solid rgba(190,255,230,.22);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+:is(#ovc,.tvsnap) .otitle{gap:14px;margin:2px 2px 12px}
+:is(#ovc,.tvsnap) .otitle img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,244,214,.7)}
+:is(#ovc,.tvsnap) .otitle h2{font:700 30px/1.15 var(--title);color:#FFF4D6;letter-spacing:.5px;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+:is(#ovc,.tvsnap) .otitle small{color:#A8CDBF;font-size:13px;line-height:1.5}
+:is(#ovc,.tvsnap) .od{background:rgba(5,30,34,.88);border:1px solid rgba(190,255,230,.20);border-radius:12px;overflow:hidden}
+:is(#ovc,.tvsnap) .odh{background:linear-gradient(180deg,#145A50,#0C403C);color:#FFF4D6;font:700 18px/1.6 var(--title);padding:4px 8px;border-bottom:1px solid rgba(159,240,217,.30)}
+:is(#ovc,.tvsnap) .odh i{color:#9FF0D9}
+:is(#ovc,.tvsnap) .oex .odh{background:linear-gradient(180deg,#24403E,#18302F);color:#EEFBF5;font-size:15px}
+:is(#ovc,.tvsnap) .opt{border-left:1px solid rgba(190,255,230,.14)}
+:is(#ovc,.tvsnap) .opt:first-child{border-left:0}
+:is(#ovc,.tvsnap) .opth{background:rgba(159,240,217,.10);color:#9FF0D9;font-weight:700;font-size:12px;letter-spacing:.6px;line-height:22px;padding:0}
+:is(#ovc,.tvsnap) .osr{border-top:1px solid rgba(190,255,230,.10);color:#D5EDE3;min-height:23px;line-height:22px}
+:is(#ovc,.tvsnap) .onm{font-weight:600}
+:is(#ovc,.tvsnap) .orl{color:#A8CDBF;padding:0 6px;border-left:1px solid rgba(190,255,230,.10)}
+:is(#ovc,.tvsnap) .onote{background:rgba(5,30,34,.88);border:1px solid rgba(190,255,230,.20);border-radius:12px;color:#D5EDE3;padding:10px 12px;line-height:1.6}
+:is(#ovc,.tvsnap) .onote:empty{display:none}
+@media (max-width:640px){
+  #ov .ovbar{justify-content:flex-start;overflow-x:auto;gap:8px;padding:8px 10px;scrollbar-width:none}
+  #ov .ovbar::-webkit-scrollbar{display:none}
+  #ov .ovh{display:none}
+  #ov .ovbar button{white-space:nowrap;flex:none;padding:8px 14px;font-size:14px;min-height:40px}
+  #ovw{top:60px}
+}
+/* ảnh xem trước */
+#sp{background:rgba(2,14,17,.92)}
+#sp button{background:rgba(10,48,52,.95);color:#EEFBF5;border:1px solid rgba(190,255,230,.3)}
+#sp img{border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);max-width:100%}
 
 @media (max-width:640px){
   .tabs{border-radius:22px;width:100%}
@@ -166,3 +198,9 @@ summary{color:var(--cream)}
   .tvpet{display:none}
   button{transition:none}
 }
+
+/* vòng quay gacha trên nền tối */
+.gwh{border-color:rgba(255,244,214,.85);box-shadow:0 0 0 3px #2BA35A,0 0 40px rgba(159,240,217,.22)}
+.gwh[style*="#dfe9e3"]{background:radial-gradient(circle,#1A5650,#0C3A38)!important}
+.gcn:not([style]){background:radial-gradient(circle,#103F3C,#072829);color:#FFF4D6;border:2px solid rgba(255,244,214,.55)}
+.gcn:not([style]) small{color:#A8CDBF}
